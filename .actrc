@@ -1,0 +1,17 @@
+# act configuration — run GitHub Actions locally.
+# Usage: act -j test   (see the "Run workflows locally" section in README.md)
+
+# GitHub-hosted runners do not exist outside GitHub; map them to the
+# community images that provide the same tools (git, node, etc.).
+-P ubuntu-latest=catthehacker/ubuntu:act-latest
+
+# Workflows only target ubuntu-latest, but mapping the explicit label keeps
+# a future matrix change from silently falling back to act's slim default.
+-P ubuntu-24.04=catthehacker/ubuntu:act-latest
+
+# Build for the host-independent architecture so the image runs on ARM
+# machines as well as x86_64.
+--container-architecture linux/amd64
+
+# Do not hit the registry before every run; pull explicitly when needed.
+--pull=false

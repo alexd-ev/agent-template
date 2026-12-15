@@ -1,0 +1,22 @@
+# Git hooks managed with lefthook — https://github.com/evilmartians/lefthook
+# Install once per clone: lefthook install
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: test
+      glob: "**/*.{js,json}"
+      run: npm test
+    - name: markdown
+      glob: "**/*.md"
+      run: npx --yes markdownlint-cli2@0.24.2 {staged_files}
+
+pre-push:
+  jobs:
+    - name: test
+      run: npm test
+
+commit-msg:
+  jobs:
+    - name: conventional
+      run: sh .opencode/skills/git-workflow/scripts/check-commit-msg.sh {1}
