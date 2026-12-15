@@ -5,11 +5,23 @@ pre-commit:
   parallel: true
   jobs:
     - name: test
-      glob: "**/*.{js,json}"
-      run: npm test
+      run: |
+        set -e
+        files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.js' '*.json')
+        if [ -z "$files" ]; then
+          echo "no staged JS/JSON"
+          exit 0
+        fi
+        npm test
     - name: markdown
-      glob: "**/*.md"
-      run: npx --yes markdownlint-cli2@0.24.2 {staged_files}
+      run: |
+        set -e
+        files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.md')
+        if [ -z "$files" ]; then
+          echo "no staged Markdown"
+          exit 0
+        fi
+        npx --yes markdownlint-cli2@0.24.2 $files
 
 pre-push:
   jobs:
