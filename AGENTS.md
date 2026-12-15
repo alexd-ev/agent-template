@@ -21,9 +21,9 @@ Read [docs/VISION.md](docs/VISION.md) before broadening scope, and
 
 - `index.js` — exports `greet(name)` and prints only when executed directly.
 - `test/index.test.js` — `node:test` + `node:assert/strict`.
-- `.github/workflows/` — `ci.yml` (tests on Node 20/22/24), `release.yml`
+- `.github/workflows/` — `ci.yml` (tests on Node 22/24/26), `release.yml`
   (tag-driven GitHub Release).
-- `Dockerfile` — `node:24-alpine`, `npm ci --omit=dev`, `node` user,
+- `Dockerfile` — `node:26-alpine`, `npm ci --omit=dev`, `node` user,
   exec-form entrypoint.
 - `docs/` — vision, architecture, ADRs, git workflow.
 - `.opencode/` — agents, commands, a script-backed git-workflow skill, and
@@ -42,8 +42,8 @@ Read [docs/VISION.md](docs/VISION.md) before broadening scope, and
 
 ## Version alignment
 
-Node.js 24 is used by the dev container, the release workflow, and the Docker
-image. `engines` requires `>=20` and CI covers 20, 22, and 24. When changing a
+Node.js 26 is used by the dev container, the release workflow, and the Docker
+image. `engines` requires `>=22` and CI covers 22, 24, and 26. When changing a
 Node version, update all of them together.
 
 ## Verification

@@ -62,7 +62,7 @@ incidental.
 ## Success criteria
 
 - A newcomer can go from clone to a passing test in under five minutes.
-- CI passes on every supported Node.js line (currently 20, 22, 24).
+- CI passes on every supported Node.js line (currently 22, 24, 26).
 - The Docker image adds only a few megabytes over the base image.
 - Cutting a release requires one command and no manual steps.
 - The entire repository can be read and understood in one sitting.

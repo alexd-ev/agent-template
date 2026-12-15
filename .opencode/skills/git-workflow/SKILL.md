@@ -39,7 +39,7 @@ the no-trailing-period rule. Merge, revert and autosquash (`fixup!`, `squash!`,
    never commit directly to `main`.
 2. **Commit** — one logical change, conventional message, imperative summary,
    body explains why.
-3. **PR** — one concern, CI green on Node 20/22/24, changelog updated under
+3. **PR** — one concern, CI green on Node 22/24/26, changelog updated under
    `Unreleased` for user-facing changes, ADR added if a decision changed.
 4. **Merge** — squash with a conventional PR title, then delete the branch.
 5. **Release** — use the `/release` command; confirm the semver bump before any

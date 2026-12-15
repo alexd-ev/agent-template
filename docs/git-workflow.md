@@ -45,7 +45,7 @@ Examples:
 
 ```text
 feat(cli): accept a name as the first argument
-ci: test on node 22
+ci: test on node 26
 chore(deps): bump actions/setup-node from 6 to 7
 docs(adr): record the artifacts-not-deployments decision
 ```
@@ -53,7 +53,7 @@ docs(adr): record the artifacts-not-deployments decision
 ## Pull requests
 
 1. Push the branch and open a PR against `main`; the template sets the format.
-2. CI must be green on Node.js 20, 22, and 24. Run `act -j test` locally if
+2. CI must be green on Node.js 22, 24, and 26. Run `act -j test` locally if
    you want the same result before pushing.
 3. Keep the PR to one concern. Move drive-by fixes to their own PR.
 4. A single maintainer may merge their own PR once CI passes; with more
