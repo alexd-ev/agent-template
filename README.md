@@ -55,6 +55,36 @@ lefthook install
 - `pre-commit` — runs the tests when JS/JSON files change and lints staged
   Markdown with the pinned `markdownlint-cli2` version.
 - `pre-push` — runs the test suite.
+- `commit-msg` — validates Conventional Commit messages with the script from
+  the [git-workflow skill](.opencode/skills/git-workflow/SKILL.md).
+
+## OpenCode setup
+
+The repository ships project-level configuration for
+[OpenCode](https://opencode.ai), so agents start with the project's rules and
+tooling instead of guessing.
+
+- [`AGENTS.md`](AGENTS.md) — instructions loaded automatically in every
+  session: commands, layout, conventions, Node version alignment, and the
+  verification checklist.
+- [`.opencode/opencode.json`](.opencode/opencode.json) — permission rules:
+  pushing, tagging and `npm install` ask first; force-push and `npm publish`
+  are denied.
+- [`.opencode/agents/reviewer.md`](.opencode/agents/reviewer.md) — read-only
+  review subagent: edits denied, read-only git commands allowed, findings
+  reported by severity.
+- `.opencode/commands/` — slash commands:
+  - `/verify` — tests, Markdown lint, CLI smoke test, and a change summary.
+  - `/adr` — creates the next architecture decision record from the template.
+  - `/release` — prepares the changelog and version bump; never tags or pushes
+    without confirmation.
+- `.opencode/skills/git-workflow/` — on-demand skill for branches, commits and
+  releases, with scripts that validate branch names and Conventional Commit
+  messages. The message validator also runs from the `commit-msg` hook.
+
+OpenCode reloads these files live. Use `@git-workflow` to load the skill
+explicitly, or ask for the reviewer subagent by name. Nothing here affects
+running the project without OpenCode.
 
 ## Docker
 
