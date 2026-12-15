@@ -1,0 +1,12 @@
+.git
+.github
+.devcontainer
+.opencode
+docs
+AGENTS.md
+node_modules
+npm-debug.log*
+*.tgz
+.env
+Dockerfile
+README.md
