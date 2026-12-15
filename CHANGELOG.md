@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Pre-commit Markdown lint now includes root-level files such as `README.md`
   and `CHANGELOG.md`; the JS/JSON test filter uses the same staged-file check.
+- Branch protection on `main` now requires the `Node 22`/`24`/`26` checks, so
+  a CI matrix change no longer leaves the required `Node 20` check pending.
 
 ## [1.0.0] - 2026-12-15
 

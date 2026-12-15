@@ -44,7 +44,8 @@ Read [docs/VISION.md](docs/VISION.md) before broadening scope, and
 
 Node.js 26 is used by the dev container, the release workflow, and the Docker
 image. `engines` requires `>=22` and CI covers 22, 24, and 26. When changing a
-Node version, update all of them together.
+Node version, update all of them together — plus the required status checks on
+`main`, whose names follow the CI matrix.
 
 ## Verification
 

@@ -62,8 +62,10 @@ docs(adr): record the artifacts-not-deployments decision
    title becomes the commit on `main`, so it must follow the commit format.
 6. Delete the branch.
 
-Direct pushes to `main` are not part of the workflow; enable branch
-protection for `main` when the repository is hosted.
+Direct pushes to `main` are not part of the workflow. `main` is protected:
+the `Node 22`, `Node 24` and `Node 26` checks are required, force pushes and
+deletions are blocked, and history is linear. The required check names follow
+the CI matrix, so changing the matrix means updating branch protection too.
 
 ## Local checks
 
@@ -113,5 +115,5 @@ project has a single supported line.
 - **Dependabot** opens grouped update PRs every Monday; merge them after CI
   passes, using the conventional commit title it generates.
 - **Release workflow** is the only writer of release artifacts.
-- **Branch protection** on `main` should require the CI checks and block
-  force pushes.
+- **Branch protection** on `main` requires the CI matrix checks, blocks force
+  pushes and deletions, and requires linear history and PRs.
