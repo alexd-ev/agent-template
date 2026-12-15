@@ -10,11 +10,11 @@ architecture decision records.
 
 ## Requirements
 
-- Node.js 20 or newer
+- Node.js 22 or newer
 
 ## Dev container
 
-The project ships with a dev container based on the official Node.js 24
+The project ships with a dev container based on the official Node.js 26
 image, so no local Node install is needed.
 
 - VS Code / Cursor: run **Dev Containers: Reopen in Container**
@@ -97,7 +97,7 @@ docker run --rm hello-world Alex
 # => Hello, Alex!
 ```
 
-The image is based on `node:24-alpine`, installs dependencies with
+The image is based on `node:26-alpine`, installs dependencies with
 `npm ci --omit=dev`, and runs as the unprivileged `node` user.
 
 ## CI/CD
@@ -106,7 +106,7 @@ GitHub Actions workflows live in `.github/workflows`:
 
 - **CI** (`.github/workflows/ci.yml`) — on pushes to `main`, pull requests and
   manual dispatch: installs with `npm ci`, runs the tests and a CLI smoke test
-  on Node.js 20, 22 and 24.
+  on Node.js 22, 24 and 26.
 - **Release** (`.github/workflows/release.yml`) — on tags like `v1.0.0`: runs
   the tests, checks the tag matches `package.json`, packs the tarball with
   `npm pack` and publishes a GitHub release with generated notes.
@@ -127,7 +127,7 @@ the settings in [`.actrc`](.actrc):
 
 ```bash
 act -j test                              # CI test job, every matrix entry
-act -j test --matrix node-version:24     # a single Node.js version
+act -j test --matrix node-version:26     # a single Node.js version
 act workflow_dispatch                    # CI via the manual trigger
 ```
 
